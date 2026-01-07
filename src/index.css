@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colores de Marca Gezabel Delgado */
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-black: #1A1A1A;
+  --color-luxury-cream: #F9F8F6;
+  --color-luxury-charcoal: #333333;
+  --color-luxury-sand: #E5E1DA;
+
+  /* Tipografías */
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --animate-shimmer: shimmer 10s infinite;
+  
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    10% {
+      transform: translateX(250%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(250%) skewX(-20deg);
+    }
+  }
+}
+
+@layer components {
+  .btn-shimmer {
+    @apply relative overflow-hidden;
+  }
+  
+  .btn-shimmer::after {
+    content: '';
+    @apply absolute top-0 left-0 w-24 h-full bg-white/40 blur-[30px] -skew-x-[20deg] pointer-events-none;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-cream text-luxury-black font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
